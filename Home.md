@@ -38,4 +38,4 @@ Features
 - Supports to send report pdf as email
 - Supports I18N
 
-For installing the gem please follow, [Implementation](../Implementation).
+For installing the gem please follow, [Implementation](Implementation).
