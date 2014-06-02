@@ -37,3 +37,5 @@ Features
 - Exports to PDF [prawn](https://github.com/prawnpdf/prawn), csv, json
 - Supports to send report pdf as email
 - Supports I18N
+
+For installing the gem please follow, [Implementation](../Implementation).
