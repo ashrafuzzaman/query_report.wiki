@@ -50,9 +50,38 @@ end
 
 It will render the table as follows,
 
-| Name   | Invoice   | Amount | Paid |
-|:-------|:---------:|:------:|-----:|
-| Ashraf | Invoice 1 | 50     | 50   |
-| Ashraf | Invoice 2 | 100    | 10   |
-| Zahid  | Invoice 3 | 100    |      |
-|           *Total* || 250    | 60   |
+<table>
+    <thead>
+    <tr>
+        <th align="left">Name</th>
+        <th align="center">Invoice</th>
+        <th align="center">Amount</th>
+        <th align="right">Paid</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td align="left">Ashraf</td>
+        <td align="center">Invoice 1</td>
+        <td align="center">50</td>
+        <td align="right">50</td>
+    </tr>
+    <tr>
+        <td align="left">Ashraf</td>
+        <td align="center">Invoice 2</td>
+        <td align="center">100</td>
+        <td align="right">10</td>
+    </tr>
+    <tr>
+        <td align="left">Zahid</td>
+        <td align="center">Invoice 3</td>
+        <td align="center">100</td>
+        <td align="right"></td>
+    </tr>
+    <tr>
+        <td align="right" colspan="2"><b>Total</b></td>
+        <td align="right">250</td>
+        <td align="right">60</td>
+    </tr>
+    </tbody>
+</table>
