@@ -15,8 +15,9 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-Lets create a basic query report and see how it looks.
+Now lets create a basic query report and see how it looks.
 
+```ruby
 def index
   reporter(Invoice.scoped) do
     column :title
@@ -28,3 +29,6 @@ def index
     end
   end
 end
+```
+
+You can look [here](http://query-report-demo.herokuapp.com/invoices).
