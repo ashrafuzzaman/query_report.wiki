@@ -31,4 +31,4 @@ def index
 end
 ```
 
-You can look [here](http://query-report-demo.herokuapp.com/invoices).
+You can have a look [here](http://query-report-demo.herokuapp.com/invoices).
