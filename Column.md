@@ -127,4 +127,4 @@ end
 </table>
 
 ### Note
-The Invoiced on column rowspan is broken when a different name came up. Because in the last line, rowspan is set with respect to invoiced_to_name.
+The Invoiced on column rowspan is broken when a different name came up. Because in the last line, rowspan is set with respect to *invoiced_to_name*.
