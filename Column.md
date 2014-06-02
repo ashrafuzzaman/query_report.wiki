@@ -63,19 +63,19 @@ It will render the table as follows,
     <tr>
         <td align="left">Ashraf</td>
         <td align="center">Invoice 1</td>
-        <td align="center">50</td>
+        <td align="right">50</td>
         <td align="right">50</td>
     </tr>
     <tr>
         <td align="left">Ashraf</td>
         <td align="center">Invoice 2</td>
-        <td align="center">100</td>
+        <td align="right">100</td>
         <td align="right">10</td>
     </tr>
     <tr>
         <td align="left">Zahid</td>
         <td align="center">Invoice 3</td>
-        <td align="center">100</td>
+        <td align="right">100</td>
         <td align="right"></td>
     </tr>
     <tr>
