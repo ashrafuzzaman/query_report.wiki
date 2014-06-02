@@ -1,0 +1,30 @@
+In your gemfile add,
+
+```
+gem 'query_report'
+```
+
+In you application controller add,
+
+```ruby
+require 'query_report/helper'
+
+class ApplicationController < ActionController::Base
+  include QueryReport::Helper
+  ...
+end
+```
+
+Lets create a basic query report and see how it looks.
+
+def index
+  reporter(Invoice.scoped) do
+    column :title
+    column :invoiced_on
+    column :total_paid
+    column :total_charged
+    column :received_by_id do |invoice|
+      link_to_user(invoice.user)
+    end
+  end
+end
