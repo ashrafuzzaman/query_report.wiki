@@ -1,9 +1,7 @@
-Welcome to the query report wiki!
-
 Create a report in Rails
 ------------------------
 
-You would have to do the following tasks to create a report,
+You would have to do the following tasks to create a report in rails,
 
 - Create a route
 - Create an action with following logic
@@ -28,3 +26,14 @@ Create a report with query report
 - ~~Generate PDF with prawn pdf and graph~~
 - ~~Logic to send that PDF file as email~~
 
+For email, you have to implement the popup once.
+
+Features
+--------
+
+- Allow to use and reuse filters using [ransack](https://github.com/activerecord-hackery/ransack), and also with custom query
+- Paginates [kaminari](https://github.com/amatsuda/kaminari)
+- Supports ajax out of box 
+- Exports to PDF [prawn](https://github.com/prawnpdf/prawn), csv, json
+- Supports to send report pdf as email
+- Supports I18N
