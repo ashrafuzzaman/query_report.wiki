@@ -85,3 +85,46 @@ It will render the table as follows,
     </tr>
     </tbody>
 </table>
+
+
+Rowspan to group data
+---------------------
+
+The rows with same values in the same column will span if set to true.
+
+
+```ruby
+reporter(Invoice.scoped) do
+  column :invoiced_to_name, rowspan: true
+  column :invoice_title
+  column :invoice_date, rowspan: :invoiced_to_name
+end
+```
+
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Invoice</th>
+        <th>Invoiced on</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td rowspan="2">Ashraf</td>
+        <td>Invoice 1</td>
+        <td rowspan="2">2-2-2014</td>
+    </tr>
+    <tr>
+        <td>Invoice 2</td>
+    </tr>
+    <tr>
+        <td>Zahid</td>
+        <td>Invoice 3</td>
+        <td>2-2-2014</td>
+    </tr>
+    </tbody>
+</table>
+
+### Note
+The Invoiced on column rowspan is broken when a different name came up. Because in the last line, rowspan is set with respect to invoiced_to_name.
