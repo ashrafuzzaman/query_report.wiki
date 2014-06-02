@@ -51,8 +51,8 @@ end
 It will render the table as follows,
 
 | Name   | Invoice   | Amount | Paid |
-|--------|-----------|--------|------|
+|:-------|:---------:|:------:|-----:|
 | Ashraf | Invoice 1 | 50     | 50   |
 | Ashraf | Invoice 2 | 100    | 10   |
 | Zahid  | Invoice 3 | 100    |      |
-|            *Total* | 250    |      |
+||           *Total* | 250    |      |
