@@ -32,3 +32,4 @@ end
 ```
 
 You can have a look [here](http://query-report-demo.herokuapp.com/invoices).
+No go ahead and customize [columns](Column) and [filters](Filter).
