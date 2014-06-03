@@ -97,4 +97,3 @@ reporter(Invoice.scoped) do
 end
 
 ```
-
