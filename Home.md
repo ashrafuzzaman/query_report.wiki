@@ -3,3 +3,4 @@
 * [Implement in your project](Implementation)
 * [Customizing columns](Column)
 * [Customizing filters](Filter)
+* [Report options](Report-Options)
