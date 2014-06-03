@@ -34,3 +34,67 @@ end
 ```
 
 If a new filter type is added as *user*, then to render the filter query report will search for a method name *query_report_user_filter*.
+So now you can use this filter that you just generated in any other reports as well.
+
+Filter with ransack
+-------------------
+
+```ruby
+reporter(Invoice.scoped) do
+  filter :invoice_date, type: :date, comp: {eq: "Date"}
+  
+  column :invoiced_to_name
+  column :invoice_title
+  column :invoice_date
+end
+
+```
+
+With only one comparator date filter will be rendered once to match date equality. By default for date comparator works as shown bellow 
+in case you did not defined any comparator,
+
+```ruby
+reporter(Invoice.scoped) do
+  filter :invoice_date, type: :date, comp: {gteq: I18n.t('query_report.filters.from'), lteq: I18n.t('query_report.filters.to')}
+  
+  column :invoiced_to_name
+  column :invoice_title
+  column :invoice_date
+end
+
+```
+
+Manual filter
+-------------
+
+If you need to write a manual query for the filter, then you can do so as following, 
+
+```ruby
+reporter(Invoice.scoped) do
+  filter :invoice_title, manual: true do |query, title|
+    query.filter_by_title(title) #you can use scope here
+  end
+  
+  column :invoiced_to_name
+  column :invoice_title
+  column :invoice_date
+end
+
+```
+
+Default values for filters
+--------------------------
+
+Initially you can have a default value setup for the filters. For an example invoice for the last week would come by default. 
+
+```ruby
+reporter(Invoice.scoped) do
+  filter :invoice_date, type: :date, default: [1.week.ago.to_date, Date.current]
+  
+  column :invoiced_to_name
+  column :invoice_title
+  column :invoice_date
+end
+
+```
+
