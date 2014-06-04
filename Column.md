@@ -18,6 +18,18 @@ reporter(Invoice.scoped) do
 end
 ```
 
+Sorting
+-------
+If you want to sort a column which is a column of the active record model that the query returns, then just set true to make the column sortable.
+If the column is from another table then you have to specify the column name.
+
+```ruby
+reporter(Invoice.scoped.joins(:invoice_to)) do
+  column :invoice_date, sortable: true
+  column :invoice_to, sortable: 'users.name'
+end
+```
+
 Columns to display only on web
 ------------------------------
 Some of the table columns you might not want to share in the PDF or CSV, as they might be containing action links, which are not relevant in the PDF.
