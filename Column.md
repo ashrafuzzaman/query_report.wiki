@@ -140,3 +140,18 @@ end
 
 ### Note
 The Invoiced on column rowspan is broken when a different name came up. Because in the last line, rowspan is set with respect to *invoiced_to_name*.
+
+Pdf options
+-----------
+
+Width
+-----
+
+To render column in pdf you can specify the width which will be delegated to PDF prawn.
+
+```ruby
+reporter(Invoice.scoped) do
+  column :invoiced_to_name, pdf: { width: 100 }
+  column :invoice_title
+end
+```
