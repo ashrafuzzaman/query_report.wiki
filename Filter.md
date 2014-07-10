@@ -8,6 +8,28 @@ By default query report supports 3 types of filters.
 - boolean
 
 For these 3 types of filters views will be automatically populated(which can be overwritten).
+But for date filter you would have to bind the ```datepicker``` as it can differ from project to project.
+
+If you want to override the existing filters you can do so by defining following methods,
+
+```ruby
+def query_report_text_filter(name, value, options={})
+  text_field_tag name, value, options
+end
+
+def query_report_date_filter(name, value, options={})
+  text_field_tag name, value, options.merge(class: :date)
+end
+
+def query_report_datetime_filter(name, value, options={})
+  text_field_tag name, value, options.merge(class: :datetime)
+end
+
+def query_report_boolean_filter(name, value, options={})
+  concat(label_tag options[:placeholder])
+  select_tag name, options_for_select([['', ''], ['true', 'true'], ['false', 'false']], value)
+end
+```
 
 Custom filter type
 ------------------
@@ -15,7 +37,7 @@ Custom filter type
 ```ruby
 reporter(Invoice.scoped) do
   filter :invoiced_to_id, type: :user
-  
+
   column :invoiced_to_name
   column :invoice_title
   column :invoice_date
@@ -42,7 +64,7 @@ Filter with ransack
 ```ruby
 reporter(Invoice.scoped) do
   filter :invoice_date, type: :date, comp: {eq: "Date"}
-  
+
   column :invoiced_to_name
   column :invoice_title
   column :invoice_date
@@ -50,13 +72,13 @@ end
 
 ```
 
-With only one comparator date filter will be rendered once to match date equality. By default for date comparator works as shown bellow 
+With only one comparator date filter will be rendered once to match date equality. By default for date comparator works as shown bellow
 in case you did not defined any comparator,
 
 ```ruby
 reporter(Invoice.scoped) do
   filter :invoice_date, type: :date, comp: {gteq: I18n.t('query_report.filters.from'), lteq: I18n.t('query_report.filters.to')}
-  
+
   column :invoiced_to_name
   column :invoice_title
   column :invoice_date
@@ -67,14 +89,14 @@ end
 Manual filter
 -------------
 
-If you need to write a manual query for the filter, then you can do so as following, 
+If you need to write a manual query for the filter, then you can do so as following,
 
 ```ruby
 reporter(Invoice.scoped) do
   filter :invoice_title, manual: true do |query, title|
     query.filter_by_title(title) #you can use scope here
   end
-  
+
   column :invoiced_to_name
   column :invoice_title
   column :invoice_date
@@ -85,12 +107,12 @@ end
 Default values for filters
 --------------------------
 
-Initially you can have a default value setup for the filters. For an example invoice for the last week would come by default. 
+Initially you can have a default value setup for the filters. For an example invoice for the last week would come by default.
 
 ```ruby
 reporter(Invoice.scoped) do
   filter :invoice_date, type: :date, default: [1.week.ago.to_date, Date.current]
-  
+
   column :invoiced_to_name
   column :invoice_title
   column :invoice_date
